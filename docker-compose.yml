@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: kanbun
+      POSTGRES_PASSWORD: kanbun
+      POSTGRES_DB: kanbun
+    ports: ["5433:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kanbun"]
+      interval: 2s
+      retries: 15
+volumes:
+  postgres-data:

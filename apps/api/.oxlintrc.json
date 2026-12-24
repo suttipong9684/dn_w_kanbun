@@ -1,0 +1,166 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "typescript/no-explicit-any": "off",
+    "typescript/no-floating-promises": "error"
+  },
+  "env": {
+    "node": true
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/modules/*/domain/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@nestjs/*",
+                  "@prisma/*",
+                  "@kanbun/*",
+                  "zod",
+                  "express",
+                  "rxjs",
+                  "**/generated/**",
+                  "**/shared/prisma/**",
+                  "**/shared/http/**"
+                ],
+                "message": "The domain knows no framework, database or contract."
+              },
+              {
+                "group": [
+                  "**/application/**",
+                  "**/infrastructure/**",
+                  "**/presentation/**"
+                ],
+                "message": "Dependencies point inwards: the domain imports only the domain."
+              },
+              {
+                "group": [
+                  "../../*/domain/**",
+                  "../../*/infrastructure/**",
+                  "../../*/presentation/**"
+                ],
+                "message": "Use only what another module exports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/modules/*/application/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@prisma/*",
+                  "@kanbun/*",
+                  "zod",
+                  "express",
+                  "**/generated/**",
+                  "**/shared/prisma/**",
+                  "**/shared/http/**"
+                ],
+                "message": "The application layer knows no database or contract."
+              },
+              {
+                "group": [
+                  "**/infrastructure/**",
+                  "**/presentation/**"
+                ],
+                "message": "Dependencies point inwards: application imports only domain."
+              },
+              {
+                "group": [
+                  "../../*/domain/**",
+                  "../../*/infrastructure/**",
+                  "../../*/presentation/**"
+                ],
+                "message": "Use only what another module exports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/modules/*/infrastructure/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@kanbun/*",
+                  "**/presentation/**"
+                ],
+                "message": "Contracts belong to the presentation layer."
+              },
+              {
+                "group": [
+                  "../../*/domain/**",
+                  "../../*/infrastructure/**",
+                  "../../*/presentation/**"
+                ],
+                "message": "Use only what another module exports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/modules/*/presentation/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@prisma/*",
+                  "**/generated/**",
+                  "**/infrastructure/**",
+                  "**/shared/prisma/**"
+                ],
+                "message": "Presentation reaches data only through use cases."
+              },
+              {
+                "group": [
+                  "../../*/domain/**",
+                  "../../*/infrastructure/**",
+                  "../../*/presentation/**"
+                ],
+                "message": "Use only what another module exports."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/modules/**/*.spec.ts",
+        "src/modules/*/testing/**"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}
